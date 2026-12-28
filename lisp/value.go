@@ -11,6 +11,10 @@ type Value struct {
 }
 
 var Nil = Value{nilValue, nil}
+
+// Unspecified marks expressions with no result, distinct from the empty list.
+var Unspecified = Value{unspecifiedValue, nil}
+
 var False = Value{symbolValue, "false"}
 var True = Value{symbolValue, "true"}
 
@@ -24,6 +28,7 @@ const (
 	vectorValue
 	procValue
 	consValue
+	unspecifiedValue
 )
 
 func (v Value) Eval() (Value, error) {
@@ -48,7 +53,7 @@ func (v Value) String() string {
 	switch v.typ {
 	case numberValue:
 		return strconv.FormatFloat(v.val.(float64), 'f', -1, 64)
-	case nilValue:
+	case nilValue, unspecifiedValue:
 		return "()"
 	default:
 		return fmt.Sprintf("%v", v.val)

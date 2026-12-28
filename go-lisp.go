@@ -54,14 +54,17 @@ func Repl() {
 				if response, err := lisp.EvalString(expr); err != nil {
 					fmt.Printf("ERROR: %v\n", err)
 				} else {
-					if response == lisp.Nil {
-						fmt.Println(";Unspecified return value")
-					} else {
-						fmt.Printf(";Value: %v\n", response.Inspect())
-					}
+					fmt.Println(replResult(response))
 				}
 			}
 			expr = ""
 		}
 	}
+}
+
+func replResult(response lisp.Value) string {
+	if response == lisp.Unspecified {
+		return ";Unspecified return value"
+	}
+	return fmt.Sprintf(";Value: %v", response.Inspect())
 }
