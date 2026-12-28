@@ -152,13 +152,13 @@ func (cons Cons) setForm() (val Value, err error) {
 
 func (cons Cons) ifForm() (val Value, err error) {
 	expr := cons.Vector()
-	val = Nil
+	val = Unspecified
 	if len(expr) < 3 || len(expr) > 4 {
 		err = fmt.Errorf("Ill-formed special form: %v", expr)
 	} else {
 		r, err := expr[1].Eval()
 		if err == nil {
-			if !(r.typ == symbolValue && r.String() == "false") && r != Nil && len(expr) > 2 {
+			if !(r.typ == symbolValue && r.String() == "false") && r != Nil && r != Unspecified && len(expr) > 2 {
 				val, err = expr[2].Eval()
 			} else if len(expr) == 4 {
 				val, err = expr[3].Eval()
