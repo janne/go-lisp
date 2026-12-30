@@ -40,6 +40,8 @@ func (cons Cons) Execute() (Value, error) {
 		return cons.defineForm()
 	case "lambda":
 		return cons.lambdaForm()
+	case "λ":
+		return cons.lambdaForm()
 	case "begin":
 		return cons.beginForm()
 	default:
@@ -227,9 +229,12 @@ func (cons Cons) runBuiltin() (val Value, err error) {
 	if cons.cdr.typ == nilValue {
 		result = reflect.ValueOf(&builtin).MethodByName(cmd).Call(nil)
 	} else {
-		vars, _ := cons.cdr.Cons().Map(func(v Value) (Value, error) {
+		vars, err := cons.cdr.Cons().Map(func(v Value) (Value, error) {
 			return v.Eval()
 		})
+		if err != nil {
+			return Nil, err
+		}
 		values := []reflect.Value{}
 		for _, v := range vars {
 			values = append(values, reflect.ValueOf(v))

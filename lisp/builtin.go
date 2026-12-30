@@ -1,6 +1,9 @@
 package lisp
 
-import "fmt"
+import (
+	"fmt"
+	"unicode/utf8"
+)
 
 type Builtin struct{}
 
@@ -199,7 +202,7 @@ func (Builtin) StringLength(vars ...Value) (Value, error) {
 	if len(vars) != 1 || vars[0].typ != stringValue {
 		return badlyFormattedArguments(vars)
 	}
-	return Value{numberValue, float64(len(vars[0].String()))}, nil
+	return Value{numberValue, float64(utf8.RuneCountInString(vars[0].String()))}, nil
 }
 
 func (Builtin) StringAppend(vars ...Value) (Value, error) {
